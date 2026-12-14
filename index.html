@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penilaian Lomba Poster</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="icon.ico">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="judul">
+        <span class="chip">Panel Juri</span>
+        <h1>Penilaian Lomba Poster</h1>
+        <p>Nilai tersimpan otomatis di perangkat ini.</p>
+      </div>
+      <label class="juri">Nama Juri
+        <input type="text" id="juri" placeholder="Tulis nama juri" maxlength="50" autocomplete="off">
+      </label>
+    </div>
+  </header>
+
+  <div class="wrap stats">
+    <div class="stat"><strong id="jumlahSelesai">0</strong><span>Sudah dinilai</span></div>
+    <div class="stat"><strong id="jumlahSisa">18</strong><span>Belum dinilai</span></div>
+    <div class="stat lebar"><span>Progres penilaian</span><div class="progress"><div id="bar"></div></div></div>
+  </div>
+  <p class="wrap" id="warning" hidden>Penyimpanan browser tidak aktif. Nilai bisa hilang kalau halaman di-refresh.</p>
+
+  <main class="wrap">
+    <aside class="panel">
+      <input type="search" id="cari" placeholder="Cari nama atau sekolah" aria-label="Cari peserta">
+      <nav id="list" aria-label="Daftar peserta"></nav>
+    </aside>
+
+    <section class="panel card">
+      <div class="peserta">
+        <span class="avatar besar" id="avatarBesar"></span>
+        <div>
+          <span id="nomor"></span>
+          <h2 id="nama"></h2>
+          <p id="sekolah"></p>
+        </div>
+      </div>
+      <form id="form" autocomplete="off"></form>
+      <div class="total"><span>Nilai Akhir</span><strong id="total">0.00</strong></div>
+      <p id="status"></p>
+      <div class="buttons">
+        <button type="button" id="prev">← Sebelumnya</button>
+        <button type="button" id="next">Berikutnya →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap panel">
+    <div>
+      <b>Klasemen Akhir</b>
+      <p id="exportHint"></p>
+    </div>
+    <button type="button" id="export" disabled>⬇ Download PDF Klasemen</button>
+  </footer>
+  <button type="button" id="reset">Hapus semua nilai</button>
+  <div id="toast" role="status">PDF klasemen sedang diunduh ✓</div>
+
+  <script src="lib/jspdf.umd.min.js"></script>
+  <script src="lib/jspdf.plugin.autotable.min.js"></script>
+  <script src="script.js"></script>
+  <script src="export.js"></script>
+</body>
+</html>
