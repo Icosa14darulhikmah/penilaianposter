@@ -28,7 +28,7 @@ function downloadPDF() {
   doc.rect(0, 0, 210, 34, "F");
   doc.setTextColor(255);
   doc.setFont("helvetica", "bold").setFontSize(18);
-  doc.text("KLASEMEN LOMBA POSTER", 105, 15, { align: "center" });
+  doc.text("KLASEMEN LOMBA POSTER ICOSA 14", 105, 15, { align: "center" });
   doc.setFont("helvetica", "normal").setFontSize(10);
   doc.text(`Juri: ${juri}  |  ${tanggal}`, 105, 25, { align: "center" });
 
